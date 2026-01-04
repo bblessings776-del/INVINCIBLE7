@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GoatedBendala</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f2f2;
+    }
+
+    header {
+      background: #531e0596;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0f6fd6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: #ccc;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    .section {
+      display: none;
+    }
+
+    #home {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Welcome</h1>
+    <nav>
+      <a onclick="showSection('home')">Home</a>
+      <a onclick="showSection('about')">About</a>
+      <a onclick="showSection('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- HOME / LOGIN -->
+    <div id="home" class="card section">
+      <h2>Login</h2>
+
+      <form onsubmit="return loginUser()">
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p id="loginMessage"></p>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="card section">
+      <h2>About</h2>
+      <p>
+        This website was created in 2026 by Invincible.
+        And he's not a fucking CS student
+        That's why he didn't finish this shit
+        just wanted to show you that he knows this shit..
+      </p>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="card section">
+      <h2>Contact</h2>
+      <p>Email: venomousbandit@gmail.com</p>
+      <p>Phone: +265 XXX XXX</p>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Invincible
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+    }
+
+    function loginUser() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("loginMessage");
+
+      if (email === "admin@example.com" && password === "1234") {
+        message.style.color = "green";
+        message.textContent = "Login successful!";
+      } else {
+        message.style.color = "red";
+        message.textContent = "Invalid email or password";
+      }
+      return false;
+    }
+  </script>
+
+</body>
+</html>
